@@ -1,0 +1,103 @@
+<div class="home-container">
+
+  <div class="card form-card">
+    <h2 class="card-title">Formulaire de Pointage</h2>
+    <form #pointageForm="ngForm" (ngSubmit)="onSubmit(pointageForm)" class="pointage-form">
+      <div class="mode-selector">
+        <label><input type="radio" name="pointingMode" value="manual" [(ngModel)]="pointingMode"> Sélection Manuelle</label>
+        <label><input type="radio" name="pointingMode" value="image" [(ngModel)]="pointingMode"> Scan par Image</label>
+      </div>
+      <div *ngIf="pointingMode === 'manual'">
+        <div class="form-group">
+          <label for="navireSelect">Choisir un navire :</label>
+          <select id="navireSelect" name="navire" #navireInput="ngModel" [ngModel]="null" (change)="onNavireChange(navireInput.value)" [required]="pointingMode === 'manual'">
+            <option [ngValue]="null" disabled>Sélectionnez un navire</option>
+            <option *ngFor="let navire of navires" [value]="navire.id">{{ navire.nom }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="conteneurSelect">Choisir un conteneur :</label>
+          <select id="conteneurSelect" name="conteneur" ngModel [disabled]="conteneurs.length === 0" [required]="pointingMode === 'manual'">
+            <option [ngValue]="null" disabled>Sélectionnez un conteneur</option>
+            <option *ngFor="let conteneur of conteneurs" [value]="conteneur.id">{{ conteneur.id_conteneur }}</option>
+          </select>
+        </div>
+      </div>
+      <div *ngIf="pointingMode === 'image'">
+        <div class="form-group">
+          <label for="pointingImageUpload">Uploader l'image du conteneur :</label>
+          <input type="file" id="pointingImageUpload" (change)="onPointingFileSelected($event)" [required]="pointingMode === 'image'">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="departementSelect">Choisir un département de destination :</label>
+        <select id="departementSelect" name="departement" ngModel required>
+          <option [ngValue]="null" disabled>Sélectionnez une zone</option>
+          <option *ngFor="let dept of departements" [value]="dept.id">{{ dept.nom }}</option>
+        </select>
+      </div>
+      <div *ngIf="isPointingProcessing" class="spinner"></div>
+      <button type="submit" [disabled]="!pointageForm.valid" class="submit-btn">Valider le Pointage</button>
+    </form>
+  </div>
+
+  <div class="card actions-card">
+    <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+
+    <h3 class="card-subtitle">Gérer les Données</h3>
+    <div class="actions-buttons">
+      <button class="action-btn" (click)="toggleAddNavireForm()">{{ showAddNavireForm ? 'Fermer' : 'Ajouter un Navire' }}</button>
+      <button class="action-btn" (click)="toggleAddConteneurForm()">{{ showAddConteneurForm ? 'Fermer' : 'Ajouter des Conteneurs' }}</button>
+    </div>
+    <form *ngIf="showAddNavireForm" class="pointage-form secondary-form" (ngSubmit)="onSubmitNavire()">
+      <div class="form-group">
+        <label for="newNavireNom">Nom du nouveau navire :</label>
+        <input type="text" id="newNavireNom" name="newNavireNom" [(ngModel)]="nouveauNavireNom" placeholder="Ex: NAVIRE EXPRESS" required>
+      </div>
+      <button type="submit" class="submit-btn" [disabled]="!nouveauNavireNom.trim()">Enregistrer le Navire</button>
+    </form>
+    <form *ngIf="showAddConteneurForm" class="pointage-form secondary-form" (ngSubmit)="onSubmitConteneur()">
+      <div class="form-group">
+        <label for="navireForNewConteneur">Associer au navire :</label>
+        <select id="navireForNewConteneur" name="navireForNewConteneur" [(ngModel)]="selectedNavireForNewConteneur" required>
+          <option [ngValue]="null" disabled>Sélectionnez un navire</option>
+          <option *ngFor="let navire of navires" [value]="navire.id">{{ navire.nom }}</option>
+        </select>
+      </div>
+      <div class="mode-selector">
+        <label><input type="radio" name="addMode" value="manual" [(ngModel)]="addConteneurMode"> Saisie Manuelle</label>
+        <label><input type="radio" name="addMode" value="image" [(ngModel)]="addConteneurMode"> Upload par Image</label>
+      </div>
+      <div *ngIf="addConteneurMode === 'manual'" class="form-group">
+        <label for="newConteneurId">ID du conteneur :</label>
+        <input type="text" id="newConteneurId" name="newConteneurId" [(ngModel)]="nouveauConteneurId" placeholder="Ex: MSCU1234567" required>
+      </div>
+      <div *ngIf="addConteneurMode === 'image'" class="form-group">
+        <label for="imageUpload">Choisir une ou plusieurs images :</label>
+        <input type="file" id="imageUpload" (change)="onFileSelected($event)" multiple required>
+      </div>
+      <button type="submit" class="submit-btn" [disabled]="!isConteneurFormValid()">Ajouter</button>
+      <div class="results-zone" *ngIf="addConteneurMode === 'image' && (isProcessing || imageUploadResults.length > 0)">
+        <div *ngIf="isProcessing" class="spinner"></div>
+        <div *ngIf="!isProcessing && imageUploadResults.length > 0" class="table-wrapper">
+          <table class="pointage-table">
+            <thead><tr><th>Image</th><th>ID Détecté</th><th>Statut</th></tr></thead>
+            <tbody><tr *ngFor="let result of imageUploadResults"><td>{{ result.imageName }}</td><td>{{ result.conteneur_id || 'Non trouvé' }}</td><td [ngClass]="result.success ? 'status-success' : 'status-error'">{{ result.message }}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card table-card">
+    <h3 class="card-title">Derniers Pointages</h3>
+    <div class="table-wrapper">
+      <table class="pointage-table">
+        <thead><tr><th>Conteneur</th><th>Département</th><th>Utilisateur</th><th>Date de Pointage</th></tr></thead>
+        <tbody><tr *ngFor="let pointage of dernierPointages"><td data-label="Conteneur">{{ pointage.conteneur }}</td><td data-label="Département">{{ pointage.departement }}</td><td data-label="Utilisateur">{{ pointage.user }}</td><td data-label="Date">{{ pointage.date_pointage | date: 'dd/MM/yyyy HH:mm' }}</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

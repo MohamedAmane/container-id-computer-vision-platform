@@ -1,0 +1,22 @@
+<div class="login-container">
+  <div class="card login-card">
+    <h2 class="card-title">Inscription</h2>
+    <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+
+    <form #signupForm="ngForm" (ngSubmit)="onSubmit()" class="pointage-form">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" [(ngModel)]="credentials.username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" [(ngModel)]="credentials.password" required>
+      </div>
+      <button type="submit" class="submit-btn" [disabled]="!signupForm.valid">S'inscrire</button>
+    </form>
+    <div class="form-footer">
+      <a routerLink="/login">Déjà un compte ? Connectez-vous</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.main-header {
+  background-color: var(--brand-blue-dark);
+  box-shadow: var(--brand-shadow);
+  padding: 1rem 2rem; /* Espace intérieur */
+  position: sticky; /* Reste en haut de la page */
+  top: 0;
+  z-index: 1000;
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto; /* Centre la navigation */
+}
+
+.logo-text {
+  color: var(--brand-white);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav-links a {
+  color: var(--brand-white);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 2rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--brand-blue-light);
+}
+
+.welcome-message {
+  color: var(--brand-gray-light);
+  margin-right: 1.5rem;
+}

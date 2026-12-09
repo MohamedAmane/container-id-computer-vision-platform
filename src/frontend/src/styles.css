@@ -1,0 +1,161 @@
+/* --- Réinitialisation et styles de base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Définition des variables de couleur --- */
+:root {
+  --brand-blue-dark: #0d2d52;
+  --brand-blue-light: #0095c8;
+  --brand-gray-light: #f3f4f6;
+  --brand-gray-border: #d1d5db;
+  --brand-text-dark: #333333;
+  --brand-text-light: #555555;
+  --brand-white: #ffffff;
+  --brand-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Styles globaux pour le corps de la page --- */
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--brand-gray-light);
+  color: var(--brand-text-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--brand-blue-dark);
+}
+
+/* --- STYLES COMMUNS POUR TOUTE L'APPLICATION --- */
+
+/* Style de base pour les "cartes" */
+.card {
+  background-color: var(--brand-white);
+  border-radius: 8px;
+  box-shadow: var(--brand-shadow);
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 2rem;
+  padding: 2rem;
+}
+
+.card-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+/* Styles communs pour les formulaires */
+.pointage-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--brand-text-light);
+}
+
+.form-group select,
+.form-group input {
+  padding: 0.75rem;
+  border: 1px solid var(--brand-gray-border);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background-color: var(--brand-white);
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  outline: none;
+  border-color: var(--brand-blue-light);
+  box-shadow: 0 0 0 3px rgba(0, 149, 200, 0.2);
+}
+
+.form-group select:disabled {
+  background-color: var(--brand-gray-light);
+  cursor: not-allowed;
+}
+
+/* Style commun pour les boutons de soumission */
+.submit-btn {
+  background-color: var(--brand-blue-dark);
+  color: var(--brand-white);
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: var(--brand-blue-light);
+}
+
+.submit-btn:disabled {
+  background-color: #99aab5;
+  cursor: not-allowed;
+}
+
+/* Styles pour les messages de succès et d'erreur */
+.message {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* --- Styles pour le tableau (commun) --- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.pointage-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pointage-table th,
+.pointage-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--brand-gray-border);
+}
+
+.pointage-table thead th {
+  background-color: #f9fafb;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-text-light);
+}
+
+.pointage-table tbody tr:hover {
+  background-color: var(--brand-gray-light);
+}

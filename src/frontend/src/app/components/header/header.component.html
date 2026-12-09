@@ -1,0 +1,17 @@
+<header class="main-header">
+  <nav class="header-nav">
+    <div class="logo-container">
+      <span class="logo-text">Container ID Platform</span>
+    </div>
+
+    <div class="nav-links">
+      <ng-container *ngIf="authService.isLoggedIn()">
+          <span class="welcome-message">Bonjour, {{ authService.getUsername() }}</span>
+          <a href="#" (click)="logout()">Déconnexion</a>
+      </ng-container>
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login">Connexion</a>
+      </ng-container>
+    </div>
+  </nav>
+</header>

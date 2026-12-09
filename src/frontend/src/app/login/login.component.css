@@ -1,0 +1,35 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+} 
+
+.card-subtitle {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--brand-text-light);
+}
+
+/* On réutilise les styles globaux pour les formulaires,
+   mais on peut les surcharger si besoin */
+
+
+   .form-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.form-footer a {
+  color: var(--brand-blue-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+.form-footer a:hover {
+  text-decoration: underline;
+}
